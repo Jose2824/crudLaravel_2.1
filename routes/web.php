@@ -3,9 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CarroController;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+Route::get('/', function () {
+    return redirect()->route('carros.index');
+});
 
 Route::get('/carros', [CarroController::class, 'index'])->name('carros.index');
 Route::get('/carros/create', [CarroController::class, 'create'])->name('carros.create');

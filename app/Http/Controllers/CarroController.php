@@ -55,33 +55,39 @@ class CarroController extends Controller
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
-    {
-        return view('carros.edit',compact('carro'));
-    }
+{
+    $carro = Carro::findOrFail($id); // busca o carro no banco
+    return view('carros.edit', compact('carro'));
+}
+
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        $request->validate([
-            'modelo' => 'required',
-            'placa' => 'nullable',
-        ]);
-         $carro->update($request->all());
+   public function update(Request $request, string $id)
+{
+    $request->validate([
+        'modelo' => 'required',
+        'placa' => 'nullable',
+    ]);
 
-        return redirect()->route('carros.index')->with('success', 'Carro atualizado!');
+    $carro = Carro::findOrFail($id); // busca o carro
+    $carro->update($request->all()); // atualiza com os dados do form
 
-    }
+    return redirect()->route('carros.index')->with('success', 'Carro atualizado!');
+}
+
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(string $id)
-    {
-         $carro->delete();
+{
+    $carro = Carro::findOrFail($id);
+    $carro->delete();
 
-        return redirect()->route('carros.index')->with('success', 'Carro deletado!');
+    return redirect()->route('carros.index')
+                     ->with('success', 'Carro deletado com sucesso!');
+}
 
-    }
 }

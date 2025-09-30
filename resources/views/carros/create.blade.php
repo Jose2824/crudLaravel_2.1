@@ -13,7 +13,9 @@
         <label class="form-label">Placa</label>
         <input type="text" name="placa" class="form-control" value="{{ old('placa') }}">
     </div>
-    <button type="submit" class="btn btn-primary">Salvar</button>
+     <button type="submit" class="btn btn-primary">Salvar Carro</button>
+    
     <a href="{{ route('carros.index') }}" class="btn btn-secondary">Cancelar</a>
 </form>
+
 @endsection
